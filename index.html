@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA STARTUP | Sadahaq Founder Accelerator for the Machine Age</title>
+<meta name="description" content="NOVA Startup by Sadahaq - a Gen-Z founder accelerator for the AI age. Quantum SaaS, neuro-interfaces, climate engines, orbital logistics. Apply for seed capital, labs, mentors and a founder AI co-pilot.">
+<meta name="theme-color" content="#07060F">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#07060F;
+  --void-2:#0D0B1C;
+  --panel:rgba(255,255,255,.045);
+  --panel-2:rgba(255,255,255,.075);
+  --stroke:rgba(255,255,255,.11);
+  --stroke-hot:rgba(139,92,246,.45);
+  --violet:#8B5CF6;
+  --violet-hot:#A78BFA;
+  --cyan:#22D3EE;
+  --pink:#F472B6;
+  --lime:#A3E635;
+  --amber:#FBBF24;
+  --text:#F4F3FF;
+  --text-dim:#A9A5C9;
+  --font-display:"Sora","Space Grotesk",system-ui,sans-serif;
+  --font-body:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --font-tech:"Orbitron","Space Grotesk",monospace;
+  --r:20px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--void);color:var(--text);font-family:var(--font-body);
+  line-height:1.6;overflow-x:hidden;position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(139,92,246,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.06) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 78%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1200px,92vw);margin-inline:auto;position:relative;z-index:3}
+.mono{font-family:var(--font-tech);letter-spacing:.18em;text-transform:uppercase}
+
+/* ── AURORA ── */
+.aurora{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.aurora span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;mix-blend-mode:screen}
+.aurora .a1{width:520px;height:520px;background:var(--violet);top:-140px;left:-100px;animation:drift1 22s ease-in-out infinite}
+.aurora .a2{width:460px;height:460px;background:var(--cyan);top:-60px;right:-120px;animation:drift2 26s ease-in-out infinite}
+.aurora .a3{width:420px;height:420px;background:var(--pink);top:38%;left:58%;animation:drift3 30s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(120px,90px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-140px,120px)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(-110px,-90px)}}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.35s var(--ease)}
+.nav.solid{background:rgba(7,6,15,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--stroke);padding:12px 0}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-family:var(--font-tech);font-weight:900;font-size:1.05rem;color:#0A0616;
+  background:linear-gradient(135deg,var(--cyan),var(--violet) 55%,var(--pink));box-shadow:0 0 26px rgba(139,92,246,.6);animation:pulse 3.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 22px rgba(139,92,246,.45)}50%{box-shadow:0 0 40px rgba(34,211,238,.6)}}
+.brand-txt{font-family:var(--font-display);font-weight:800;letter-spacing:.03em;line-height:1.1}
+.brand-txt small{display:block;font-family:var(--font-tech);font-size:.58rem;letter-spacing:.3em;color:var(--cyan);font-weight:500}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:.9rem;color:var(--text-dim);font-weight:500;position:relative;transition:.25s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:.3s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-act{display:flex;align-items:center;gap:10px}
+.lang-toggle{display:flex;border:1px solid var(--stroke);border-radius:999px;overflow:hidden;background:var(--panel)}
+.lang-toggle button{padding:8px 13px;font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--text-dim);transition:.25s}
+.lang-toggle button.on{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#08060F}
+.burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--stroke);background:var(--panel);flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger i{width:17px;height:2px;background:var(--text);display:block;border-radius:2px;transition:.3s}
+.burger.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:.92rem;transition:.3s var(--ease);position:relative;overflow:hidden}
+.btn-p{background:linear-gradient(120deg,var(--violet),var(--cyan));color:#07060F;box-shadow:0 10px 34px -10px rgba(139,92,246,.9)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 16px 44px -10px rgba(34,211,238,.85)}
+.btn-g{border:1px solid var(--stroke-hot);background:var(--panel);color:var(--text)}
+.btn-g:hover{background:var(--panel-2);transform:translateY(-3px);border-color:var(--cyan)}
+.btn.s{padding:10px 18px;font-size:.83rem}
+
+/* ── HERO ── */
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;position:relative;z-index:3}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;border:1px solid var(--stroke-hot);background:var(--panel);font-family:var(--font-tech);font-size:.68rem;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.6rem,6.4vw,4.9rem);line-height:1.02;letter-spacing:-.035em;margin:24px 0 20px}
+.grad{background:linear-gradient(105deg,var(--cyan),var(--violet-hot) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1rem,1.5vw,1.13rem);color:var(--text-dim);max-width:56ch;margin-bottom:32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--stroke);background:var(--panel);font-size:.78rem;color:var(--text-dim);font-weight:600}
+.chip b{color:var(--lime);font-weight:800}
+.hero-visual{position:relative;aspect-ratio:1/1.05}
+#constellation{width:100%;height:100%;display:block;border-radius:28px;border:1px solid var(--stroke);background:radial-gradient(circle at 50% 45%,rgba(139,92,246,.16),transparent 62%)}
+.orbit{position:absolute;border:1px dashed rgba(139,92,246,.3);border-radius:50%;inset:6%;animation:spin 40s linear infinite}
+.orbit.o2{inset:16%;border-color:rgba(34,211,238,.24);animation-duration:28s;animation-direction:reverse}
+.orbit.o3{inset:26%;border-color:rgba(244,114,182,.22);animation-duration:20s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float-card{position:absolute;padding:12px 16px;border-radius:16px;background:rgba(13,11,28,.86);border:1px solid var(--stroke);backdrop-filter:blur(10px);font-size:.78rem;font-weight:600;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);animation:bob 6s ease-in-out infinite}
+.float-card small{display:block;font-family:var(--font-tech);font-size:.6rem;letter-spacing:.18em;color:var(--text-dim);margin-bottom:3px}
+.fc1{top:7%;left:-4%;animation-delay:.4s}
+.fc2{bottom:15%;right:-4%;animation-delay:1.6s}
+.fc3{bottom:-3%;left:8%;animation-delay:2.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* ── TICKER ── */
+.ticker{border-block:1px solid var(--stroke);background:var(--panel);overflow:hidden;padding:15px 0;position:relative;z-index:3}
+.ticker-track{display:flex;gap:44px;width:max-content;animation:slide 34s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font-family:var(--font-tech);font-size:.76rem;letter-spacing:.24em;color:var(--text-dim);white-space:nowrap;display:flex;align-items:center;gap:12px}
+.ticker-track span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--violet);box-shadow:0 0 10px var(--violet)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:3}
+.sec{padding:100px 0}
+.sec-head{max-width:720px;margin-bottom:54px}
+.eyebrow{font-family:var(--font-tech);font-size:.7rem;letter-spacing:.28em;color:var(--cyan);text-transform:uppercase;margin-bottom:14px;display:block}
+h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,3.8vw,2.9rem);line-height:1.1;letter-spacing:-.03em}
+.sec-head p{color:var(--text-dim);margin-top:16px;font-size:1.02rem}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{padding:30px 24px;border-radius:var(--r);background:var(--panel);border:1px solid var(--stroke);position:relative;overflow:hidden;transition:.35s var(--ease)}
+.stat:hover{transform:translateY(-6px);border-color:var(--stroke-hot);background:var(--panel-2)}
+.stat::before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,rgba(34,211,238,.13),transparent 55%);opacity:0;transition:.35s}
+.stat:hover::before{opacity:1}
+.stat b{display:block;font-family:var(--font-display);font-size:2.6rem;font-weight:800;line-height:1;background:linear-gradient(120deg,var(--cyan),var(--violet-hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.84rem;color:var(--text-dim);display:block;margin-top:9px}
+
+/* ── TRACKS ── */
+.tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.track{padding:30px;border-radius:var(--r);background:var(--panel);border:1px solid var(--stroke);transition:.4s var(--ease);position:relative;overflow:hidden}
+.track:hover{transform:translateY(-8px);border-color:var(--stroke-hot);box-shadow:0 26px 60px -30px rgba(139,92,246,.85)}
+.track-ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:1.45rem;margin-bottom:18px;background:var(--panel-2);border:1px solid var(--stroke)}
+.track h3{font-family:var(--font-display);font-size:1.16rem;font-weight:700;margin-bottom:9px}
+.track p{font-size:.92rem;color:var(--text-dim);margin-bottom:16px}
+.track-meta{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-family:var(--font-tech);font-size:.62rem;letter-spacing:.14em;padding:5px 10px;border-radius:7px;border:1px solid var(--stroke);color:var(--text-dim);text-transform:uppercase}
+.tag.hot{border-color:rgba(163,230,53,.4);color:var(--lime)}
+.tag.new{border-color:rgba(251,191,36,.4);color:var(--amber)}
+
+/* ── PROTOCOL ── */
+.proto{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:step}
+.step{padding:32px;border-radius:var(--r);border:1px solid var(--stroke);background:linear-gradient(160deg,var(--panel),transparent);position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--font-tech);font-size:2.4rem;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(139,92,246,.55);display:block;margin-bottom:16px}
+.step h3{font-family:var(--font-display);font-size:1.12rem;margin-bottom:9px}
+.step p{color:var(--text-dim);font-size:.93rem}
+
+/* ── CO-PILOT ── */
+.copilot{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:46px;border-radius:30px;border:1px solid var(--stroke-hot);background:linear-gradient(130deg,rgba(139,92,246,.16),rgba(34,211,238,.07) 55%,transparent);position:relative;overflow:hidden}
+.copilot h3{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:14px}
+.copilot p{color:var(--text-dim);margin-bottom:24px}
+.feat{display:flex;gap:13px;align-items:flex-start;margin-bottom:15px;font-size:.94rem}
+.feat i{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#07060F;display:grid;place-items:center;font-style:normal;font-size:.75rem;font-weight:900;flex-shrink:0;margin-top:2px}
+.terminal{border-radius:22px;border:1px solid var(--stroke);background:rgba(7,6,15,.75);overflow:hidden;font-family:var(--font-tech);font-size:.78rem}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 15px;border-bottom:1px solid var(--stroke);background:var(--panel)}
+.term-bar span{width:10px;height:10px;border-radius:50%}
+.term-body{padding:20px;line-height:2;min-height:270px}
+.term-body .l{color:var(--text-dim)}
+.term-body .c{color:var(--cyan)}
+.term-body .v{color:var(--lime)}
+.term-body .p{color:var(--violet-hot)}
+.term-body .cursor{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;animation:blink 1s infinite}
+
+/* ── CTA ── */
+.cta{text-align:center;padding:88px 30px;border-radius:34px;border:1px solid var(--stroke-hot);background:radial-gradient(ellipse at 50% 0%,rgba(244,114,182,.16),transparent 62%),radial-gradient(ellipse at 20% 100%,rgba(34,211,238,.14),transparent 60%),var(--void-2);position:relative;overflow:hidden}
+.cta h2{margin-bottom:16px}
+.cta p{color:var(--text-dim);max-width:56ch;margin:0 auto 30px}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--stroke);padding:52px 0 34px;position:relative;z-index:3}
+.f-in{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap;margin-bottom:34px}
+.f-col h4{font-family:var(--font-tech);font-size:.68rem;letter-spacing:.22em;color:var(--cyan);margin-bottom:14px;text-transform:uppercase}
+.f-col a{display:block;font-size:.9rem;color:var(--text-dim);padding:4px 0;transition:.22s}
+.f-col a:hover{color:var(--text);transform:translateX(4px)}
+.f-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--stroke);font-size:.82rem;color:var(--text-dim)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:46px}
+  .hero-visual{max-width:520px;margin-inline:auto}
+  .tracks,.proto,.stats{grid-template-columns:repeat(2,1fr)}
+  .copilot{grid-template-columns:1fr;padding:32px}
+  .nav-links{position:fixed;inset:64px 0 auto;background:rgba(7,6,15,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--stroke);flex-direction:column;align-items:flex-start;padding:22px 5vw;gap:18px;transform:translateY(-130%);transition:.4s var(--ease);z-index:99}
+  .nav-links.open{transform:none}
+  .burger{display:flex}
+  .nav-links a{font-size:1rem}
+}
+@media(max-width:640px){
+  .sec{padding:74px 0}
+  .tracks,.proto,.stats{grid-template-columns:1fr}
+  .hero{padding-top:110px}
+  .float-card{display:none}
+  .cta{padding:62px 20px}
+  .btn{width:100%;justify-content:center}
+  .hero-cta{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="brand">
+      <div class="brand-mark">N</div>
+      <div class="brand-txt">NOVA<small>Sadahaq Startup</small></div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#tracks" data-i18n="nav_tracks">Tracks</a>
+      <a href="#protocol" data-i18n="nav_protocol">Protocol</a>
+      <a href="#copilot" data-i18n="nav_copilot">AI Co-Pilot</a>
+      <a href="#apply" data-i18n="nav_apply">Apply</a>
+    </nav>
+    <div class="nav-act">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="on" data-lang="en">EN</button>
+        <button data-lang="hi">हिं</button>
+      </div>
+      <a href="#apply" class="btn btn-p s" data-i18n="cta_start">Launch</a>
+      <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Quantum SaaS</span><span>Neural Interfaces</span><span>Climate Engines</span><span>Orbital Logistics</span><span>Bio-Synth Labs</span><span>Creative AI</span><span>Swarm Robotics</span><span>Zero-Carbon Cities</span>
+    <span>Quantum SaaS</span><span>Neural Interfaces</span><span>Climate Engines</span><span>Orbital Logistics</span><span>Bio-Synth Labs</span><span>Creative AI</span><span>Swarm Robotics</span><span>Zero-Carbon Cities</span>
+  </div>
+</div>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span><span data-i18n="hero_badge">Cohort intake open · machine age</span></span>
+      <h1><span data-i18n="hero_t1">Build what comes</span> <span class="grad" data-i18n="hero_t2">after</span> <span data-i18n="hero_t3">tomorrow.</span></h1>
+      <p class="lead" data-i18n="hero_lead">NOVA is Sadahaq's founder accelerator for a world where machines think, drones deliver and clean energy is boring. Bring a wild idea. We bring seed capital, real labs, brutal mentors and an AI co-pilot that never sleeps.</p>
+      <div class="hero-cta">
+        <a href="#apply" class="btn btn-p" data-i18n="hero_cta1">Apply to the cohort</a>
+        <a href="#tracks" class="btn btn-g" data-i18n="hero_cta2">Explore build tracks</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>₹0</b> <span data-i18n="chip1">to pitch</span></span>
+        <span class="chip"><b>₹50L</b> <span data-i18n="chip2">seed ceiling</span></span>
+        <span class="chip"><b>90</b> <span data-i18n="chip3">days</span></span>
+        <span class="chip"><b>24×7</b> <span data-i18n="chip4">AI co-pilot</span></span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <canvas id="constellation"></canvas>
+      <div class="orbit"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+      <div class="float-card fc1"><small>Signal Strength</small><span>Neural Net · 98.4%</span></div>
+      <div class="float-card fc2"><small>Runway</small><span>₹18.2 Cr · 18 mo</span></div>
+      <div class="float-card fc3"><small>Build Status</small><span>Prototype Ready</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b data-count="1200" data-suffix="+">0</b><span data-i18n="s1">Founders in the network</span></div>
+      <div class="stat"><b data-count="94" data-suffix="%">0</b><span data-i18n="s2">Ship something real</span></div>
+      <div class="stat"><b data-count="310" data-suffix="+">0</b><span data-i18n="s3">Ideas incubated</span></div>
+      <div class="stat"><b data-count="28" data-suffix=" Cr">0</b><span data-i18n="s4">Capital unlocked</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tracks">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="tr_eyebrow">01 · Build tracks</span>
+      <h2 data-i18n="tr_h">Six frontiers. Pick the one that feels illegal to ignore.</h2>
+      <p data-i18n="tr_p">Every track comes with lab access, a domain mentor who has actually shipped, and a co-pilot that stress-tests your plan at 3am.</p>
+    </div>
+    <div class="tracks">
+      <article class="track reveal">
+        <div class="track-ico">⚛️</div>
+        <h3 data-i18n="t1">Quantum SaaS</h3>
+        <p data-i18n="t1d">Ship post-classical computing products to logistics, banking and pharma. Hardware access included, no VC theatre.</p>
+        <div class="track-meta"><span class="tag hot" data-i18n="hot">Hot</span><span class="tag">12 weeks</span><span class="tag">₹40L seed</span></div>
+      </article>
+      <article class="track reveal">
+        <div class="track-ico">🧠</div>
+        <h3 data-i18n="t2">Neural Interfaces</h3>
+        <p data-i18n="t2d">Build brain-computer tools for focus, rehab and accessibility. On-device models, privacy-first by design.</p>
+        <div class="track-meta"><span class="tag new" data-i18n="new">New</span><span class="tag">16 weeks</span><span class="tag">₹50L seed</span></div>
+      </article>
+      <article class="track reveal">
+        <div class="track-ico">🌍</div>
+        <h3 data-i18n="t3">Climate Engines</h3>
+        <p data-i18n="t3d">Carbon-negative materials, micro-grids and agri-intelligence for towns that refuse to depend on one city grid.</p>
+        <div class="track-meta"><span class="tag">14 weeks</span><span class="tag">₹35L seed</span></div>
+      </article>
+      <article class="track reveal">
+        <div class="track-ico">🛰️</div>
+        <h3 data-i18n="t4">Orbital Logistics</h3>
+        <p data-i18n="t4d">Ground stations, launch analytics and last-mile drones. The sky is busier than the roads ever were.</p>
+        <div class="track-meta"><span class="tag new" data-i18n="new">New</span><span class="tag">18 weeks</span><span class="tag">₹45L seed</span></div>
+      </article>
+      <article class="track reveal">
+        <div class="track-ico">🧬</div>
+        <h3 data-i18n="t5">Bio-Synth Labs</h3>
+        <p data-i18n="t5d">Programmable biology, cheap diagnostics and nutrition that adapts to you. Regulators included, early.</p>
+        <div class="track-meta"><span class="tag">20 weeks</span><span class="tag">₹50L seed</span></div>
+      </article>
+      <article class="track reveal">
+        <div class="track-ico">🎨</div>
+        <h3 data-i18n="t6">Creative AI Studios</h3>
+        <p data-i18n="t6d">Worlds, films, music and games generated with models you actually own. Ship audiences, not demos.</p>
+        <div class="track-meta"><span class="tag hot" data-i18n="hot">Hot</span><span class="tag">10 weeks</span><span class="tag">₹25L seed</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="protocol">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="pr_eyebrow">02 · The protocol</span>
+      <h2 data-i18n="pr_h">From raw idea to a thing that exists.</h2>
+      <p data-i18n="pr_p">No pay-to-play decks. No ghost mentors. Three moves, ninety days, one outcome: something you can put in a stranger's hands.</p>
+    </div>
+    <div class="proto">
+      <div class="step reveal">
+        <h3 data-i18n="ps1">Signal Sprint</h3>
+        <p data-i18n="ps1d">Seven days to stress-test your idea with an AI market model, a brutal mentor panel and real users. You leave with a sharper problem, not a prettier pitch.</p>
+      </div>
+      <div class="step reveal">
+        <h3 data-i18n="ps2">Build Residency</h3>
+        <p data-i18n="ps2d">Eight weeks inside the lab. Hardware, cloud credits, a domain mentor on call, and a co-pilot that writes your first prototype with you at 2am.</p>
+      </div>
+      <div class="step reveal">
+        <h3 data-i18n="ps3">Launch & Capital</h3>
+        <p data-i18n="ps3d">Demo day with real investors, a grant stack that actually clears, and a customer pipeline that keeps running after the applause stops.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="copilot">
+  <div class="wrap">
+    <div class="copilot reveal">
+      <div>
+        <span class="eyebrow" data-i18n="cp_eyebrow">03 · Your co-pilot</span>
+        <h3 data-i18n="cp_h">An AI that thinks like a founder, not a search bar.</h3>
+        <p data-i18n="cp_p">Every NOVA founder gets ORBIT — a co-pilot trained on decks that got funded, code that shipped and the graveyard of ideas that did not.</p>
+        <div class="feat"><i>✓</i><span data-i18n="f1">Rewrites your pitch until it cannot be misunderstood.</span></div>
+        <div class="feat"><i>✓</i><span data-i18n="f2">Finds the three risks you are pretending are not there.</span></div>
+        <div class="feat"><i>✓</i><span data-i18n="f3">Builds your landing page, your investor CRM and your first prototype.</span></div>
+        <div class="feat"><i>✓</i><span data-i18n="f4">Learns your business and never makes you repeat yourself.</span></div>
+      </div>
+      <div class="terminal">
+        <div class="term-bar"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span><span style="margin-left:8px;color:var(--text-dim)">orbit · founder session</span></div>
+        <div class="term-body" id="termBody">
+          <div><span class="c">›</span> <span class="l">morning. where are we?</span></div>
+          <div><span class="p">ORBIT</span> <span class="l">→ prototype v3 shipped. 41 users, 9 paying, retention flat at 60%.</span></div>
+          <div><span class="c">›</span> <span class="l">am I investor-ready?</span></div>
+          <div><span class="p">ORBIT</span> <span class="l">→ not yet. your CAC is 3× LTV and nobody owns retention.</span></div>
+          <div><span class="p">ORBIT</span> <span class="l">→ fixed a 90-minute loop: cut paid ads, ship a referral tier, re-test.</span></div>
+          <div><span class="v">✓</span> <span class="l">3 tasks queued · 1 pitch rewrite · 1 investor shortlist</span></div>
+          <span class="cursor"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="apply">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="eyebrow" data-i18n="ap_eyebrow">Next cohort</span>
+      <h2 data-i18n="ap_h">Your idea is allowed to be strange.</h2>
+      <p data-i18n="ap_p">Sixty seats. Zero application fee. One page, two minutes, and a genuine yes or no. If it is good enough, you will hear from a human within a week.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a href="#apply" class="btn btn-p" data-i18n="ap_btn">Start your application</a>
+        <a href="#tracks" class="btn btn-g" data-i18n="ap_btn2">Talk to a founder</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-in">
+      <div class="f-col" style="max-width:280px">
+        <div class="brand" style="margin-bottom:14px">
+          <div class="brand-mark">N</div>
+          <div class="brand-txt">NOVA<small>Sadahaq Startup</small></div>
+        </div>
+        <p style="color:var(--text-dim);font-size:.9rem" data-i18n="f_note">A Sadahaq initiative for founders building in the age of intelligent machines. Rohtak-born, everywhere-built.</p>
+      </div>
+      <div class="f-col">
+        <h4 data-i18n="f_h1">Program</h4>
+        <a href="#tracks" data-i18n="nav_tracks">Tracks</a>
+        <a href="#protocol" data-i18n="nav_protocol">Protocol</a>
+        <a href="#copilot" data-i18n="nav_copilot">AI Co-Pilot</a>
+        <a href="#apply" data-i18n="nav_apply">Apply</a>
+      </div>
+      <div class="f-col">
+        <h4 data-i18n="f_h2">Sadahaq</h4>
+        <a href="https://sadahaq.org">Home</a>
+        <a href="https://startup-fund.sadahaq.org">Startup Fund</a>
+        <a href="https://aicourses.sadahaq.org">AI Courses</a>
+        <a href="https://sadahaq.org/contact">Contact</a>
+      </div>
+      <div class="f-col">
+        <h4 data-i18n="f_h3">Community</h4>
+        <a href="https://sadahaq.org" data-i18n="f_c1">Discord</a>
+        <a href="https://sadahaq.org" data-i18n="f_c2">Builder events</a>
+        <a href="https://sadahaq.org" data-i18n="f_c3">Demo day</a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© <span id="yr"></span> Sadahaq · NOVA Startup</span>
+      <span data-i18n="f_legal">Built for the next era. Not affiliated with any future.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var T={
+    en:{nav_tracks:"Tracks",nav_protocol:"Protocol",nav_copilot:"AI Co-Pilot",nav_apply:"Apply",cta_start:"Launch",
+      hero_badge:"Cohort intake open · machine age",hero_t1:"Build what comes",hero_t2:"after",hero_t3:"tomorrow.",
+      hero_lead:"NOVA is Sadahaq's founder accelerator for a world where machines think, drones deliver and clean energy is boring. Bring a wild idea. We bring seed capital, real labs, brutal mentors and an AI co-pilot that never sleeps.",
+      hero_cta1:"Apply to the cohort",hero_cta2:"Explore build tracks",chip1:"to pitch",chip2:"seed ceiling",chip3:"days",chip4:"AI co-pilot",
+      s1:"Founders in the network",s2:"Ship something real",s3:"Ideas incubated",s4:"Capital unlocked",
+      tr_eyebrow:"01 · Build tracks",tr_h:"Six frontiers. Pick the one that feels illegal to ignore.",tr_p:"Every track comes with lab access, a domain mentor who has actually shipped, and a co-pilot that stress-tests your plan at 3am.",
+      hot:"Hot",new:"New",
+      t1:"Quantum SaaS",t1d:"Ship post-classical computing products to logistics, banking and pharma. Hardware access included, no VC theatre.",
+      t2:"Neural Interfaces",t2d:"Build brain-computer tools for focus, rehab and accessibility. On-device models, privacy-first by design.",
+      t3:"Climate Engines",t3d:"Carbon-negative materials, micro-grids and agri-intelligence for towns that refuse to depend on one city grid.",
+      t4:"Orbital Logistics",t4d:"Ground stations, launch analytics and last-mile drones. The sky is busier than the roads ever were.",
+      t5:"Bio-Synth Labs",t5d:"Programmable biology, cheap diagnostics and nutrition that adapts to you. Regulators included, early.",
+      t6:"Creative AI Studios",t6d:"Worlds, films, music and games generated with models you actually own. Ship audiences, not demos.",
+      pr_eyebrow:"02 · The protocol",pr_h:"From raw idea to a thing that exists.",pr_p:"No pay-to-play decks. No ghost mentors. Three moves, ninety days, one outcome: something you can put in a stranger's hands.",
+      ps1:"Signal Sprint",ps1d:"Seven days to stress-test your idea with an AI market model, a brutal mentor panel and real users. You leave with a sharper problem, not a prettier pitch.",
+      ps2:"Build Residency",ps2d:"Eight weeks inside the lab. Hardware, cloud credits, a domain mentor on call, and a co-pilot that writes your first prototype with you at 2am.",
+      ps3:"Launch & Capital",ps3d:"Demo day with real investors, a grant stack that actually clears, and a customer pipeline that keeps running after the applause stops.",
+      cp_eyebrow:"03 · Your co-pilot",cp_h:"An AI that thinks like a founder, not a search bar.",cp_p:"Every NOVA founder gets ORBIT — a co-pilot trained on decks that got funded, code that shipped and the graveyard of ideas that did not.",
+      f1:"Rewrites your pitch until it cannot be misunderstood.",f2:"Finds the three risks you are pretending are not there.",f3:"Builds your landing page, your investor CRM and your first prototype.",f4:"Learns your business and never makes you repeat yourself.",
+      ap_eyebrow:"Next cohort",ap_h:"Your idea is allowed to be strange.",ap_p:"Sixty seats. Zero application fee. One page, two minutes, and a genuine yes or no. If it is good enough, you will hear from a human within a week.",
+      ap_btn:"Start your application",ap_btn2:"Talk to a founder",
+      f_note:"A Sadahaq initiative for founders building in the age of intelligent machines. Rohtak-born, everywhere-built.",
+      f_h1:"Program",f_h2:"Sadahaq",f_h3:"Community",f_c1:"Discord",f_c2:"Builder events",f_c3:"Demo day",
+      f_legal:"Built for the next era. Not affiliated with any future."},
+    hi:{nav_tracks:"ट्रैक",nav_protocol:"प्रोटोकॉल",nav_copilot:"एआई को-पायलट",nav_apply:"आवेदन",cta_start:"शुरू करें",
+      hero_badge:"कोहोर्ट भर्ती खुली · मशीन युग",hero_t1:"जो आने वाला है",hero_t2:"उसके",hero_t3:"बाद का बनाओ।",
+      hero_lead:"NOVA सदाहक का फाउंडर एक्सिलरेटर है — एक दुनिया के लिए जहाँ मशीनें सोचती हैं, ड्रोन डिलीवरी करते हैं और क्लीन एनर्जी आम हो चुकी है। अपना पागलपन लाओ। हम देंगे सीड कैपिटल, असली लैब, बेरहम मेंटर और एक ऐसा एआई को-पायलट जो कभी नहीं सोता।",
+      hero_cta1:"कोहोर्ट में आवेदन करें",hero_cta2:"बिल्ड ट्रैक देखें",chip1:"पिच करने तक",chip2:"सीड सीमा",chip3:"दिन",chip4:"एआई को-पायलट",
+      s1:"नेटवर्क में फाउंडर",s2:"कुछ असली शिप करते हैं",s3:"आइडिया इनक्यूबेट हुए",s4:"जुटी गई पूंजी",
+      tr_eyebrow:"01 · बिल्ड ट्रैक",tr_h:"छह सीमाएँ। वही चुनो जो नज़रअंदाज़ करने लायक लगे।",tr_p:"हर ट्रैक के साथ लैब एक्सेस, असली शिप किया हुआ डोमेन मेंटर और एक को-पायलट जो तुम्हारी प्लान की सच्चाई तीन बजे जाँचता है।",
+      hot:"हॉट",new:"नया",
+      t1:"क्वांटम सॉफ्टवेयर",t1d:"लॉजिस्टिक्स, बैंकिंग और फार्मा के लिए पोस्ट-क्लासिकल कंप्यूटिंग प्रोडक्ट। हार्डवेयर एक्सेस मुफ़्त, कोई वीसी नाटक नहीं।",
+      t2:"न्यूरल इंटरफ़ेस",t2d:"फोकस, रिहैब और एक्सेसिबिलिटी के लिए ब्रेन-कंप्यूटर टूल्स। ऑन-डिवाइस मॉडल, प्राइवेसी पहले।",
+      t3:"क्लाइमेट इंजन",t3d:"कार्बन-नेगेटिव मटेरियल, माइक्रो-ग्रिड और कृषि-इंटेलिजेंस — शहरों के लिए जो एक ही ग्रिड पर निर्भर न रहें।",
+      t4:"ऑर्बिटल लॉजिस्टिक्स",t4d:"ग्राउंड स्टेशन, लॉन्च एनालिटिक्स और लास्ट-माइल ड्रोन। आसमान सड़कों से ज़्यादा व्यस्त है।",
+      t5:"बायो-सिंथ लैब",t5d:"प्रोग्रामेबल बायोलॉजी, सस्ते डायग्नोस्टिक्स और तुम्हारे हिसाब से बदलता पोषण। रेगुलेटर शुरुआत से साथ।",
+      t6:"क्रिएटिव एआई स्टूडियो",t6d:"दुनिया, फ़िल्म, संगीत और गेम्स — ऐसे मॉडल से जो तुम्हारे अपने हैं। डेमो नहीं, दर्शन बेचो।",
+      pr_eyebrow:"02 · प्रोटोकॉल",pr_h:"कच्चे आइडिया से उस चीज़ तक जो असल में मौजूद हो।",pr_p:"पैसे देकर पिच वाला कोई ड्रामा नहीं। भूतिया मेंटर नहीं। तीन कदम, नब्बे दिन, एक नतीजा: कुछ ऐसा जो किसी अजनबी के हाथ में दे सको।",
+      ps1:"सिग्नल स्प्रिंट",ps1d:"सात दिन में आइडिया की सच्चाई जाँचो — एआई मार्केट मॉडल, बेरहम मेंटर पैनल और असली यूज़र। निकलकर मिलेगा तीखा मुद्दा, चमकदार पिच नहीं।",
+      ps2:"बिल्ड रेज़िडेंसी",ps2d:"आठ हफ्ते लैब के अंदर। हार्डवेयर, क्लाउड क्रेडिट, हमेशा उपलब्ध डोमेन मेंटर और एक को-पायलट जो रात दो बजे तुम्हारे साथ प्रोटोटाइप बनाता है।",
+      ps3:"लॉन्च और कैपिटल",ps3d:"असली इन्वेस्टरों के साथ डेमो डे, ऐसा ग्रांट स्टैक जो सच में क्लियर हो, और ऐसा ग्राहक पाइपलाइन जो तालियाँ रुकने के बाद भी चलता रहे।",
+      cp_eyebrow:"03 · तुम्हारा को-पायलट",cp_h:"ऐसा एआई जो सर्च बार नहीं, फाउंडर की तरह सोचता है।",cp_p:"हर NOVA फाउंडर को ORBIT मिलता है — फंड मिलने वाले डेक, शिप हुए कोड और असफल आइडिया की कब्र पर प्रशिक्षित को-पायलट।",
+      f1:"तुम्हारी पिच को तब तक रीराइट करता है जब तक व समझ में न आए।",f2:"वो तीन जोखिम दिखाता है जिन्हें तुम नज़रअंदाज़ कर रहे हो।",f3:"तुम्हारी लैंडिंग पेज, इन्वेस्टर CRM और पहला प्रोटोटाइप बनाता है।",f4:"तुम्हारा काम सीखता है और तुम्हें कभी दोबारा नहीं समझाना पड़ता।",
+      ap_eyebrow:"अगला कोहोर्ट",ap_h:"तुम्हारा आइडिया अजीब हो सकता है।",ap_p:"साठ सीटें। ज़ीरो फीस। एक पेज, दो मिनट, और सच का हां या ना। अगर वो ठीक है, तो एक हफ्ते में इंसान तुम्हारा जवाब देगा।",
+      ap_btn:"आवेदन शुरू करो",ap_btn2:"किसी फाउंडर से बात करो",
+      f_note:"सदाहक का प्रयास — इंटेलिजेंट मशीनों के युग में बनाने वाले फाउंडरों के लिए। रोहतक में जन्मा, हर जगह बना।",
+      f_h1:"प्रोग्राम",f_h2:"सदाहक",f_h3:"कम्युनिटी",f_c1:"डिस्कॉर्ड",f_c2:"बिल्डर इवेंट",f_c3:"डेमो डे",
+      f_legal:"अगले युग के लिए बनाया गया। किसी भी भविष्य से असंबद्ध।"}
+  };
+  function setLang(l){
+    var d=T[l]||T.en;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k];});
+    document.documentElement.lang=(l==="hi"?"hi":"en");
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lang")===l);});
+    try{localStorage.setItem("nova_lang",l);}catch(e){}
+  }
+  document.querySelectorAll(".lang-toggle button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));});});
+  var saved=null;try{saved=localStorage.getItem("nova_lang");}catch(e){}
+  setLang(saved||"en");
+
+  var nav=document.getElementById("nav"),burger=document.getElementById("burger"),links=document.getElementById("navLinks");
+  window.addEventListener("scroll",function(){nav.classList.toggle("solid",window.scrollY>40);});
+  burger.addEventListener("click",function(){burger.classList.toggle("open");links.classList.toggle("open");});
+  links.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){burger.classList.remove("open");links.classList.remove("open");});});
+
+  document.getElementById("yr").textContent=new Date().getFullYear();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el,i){el.style.transitionDelay=(i%6)*70+"ms";io.observe(el);});
+
+  var counters=document.querySelectorAll("[data-count]");
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,target=parseFloat(el.getAttribute("data-count")),suf=el.getAttribute("data-suffix")||"",t0=null,dur=1500;
+    function tick(t){if(!t0)t0=t;var p=Math.min((t-t0)/dur,1),v=target*(1-Math.pow(1-p,3));el.textContent=(v>=100?Math.round(v):v.toFixed(1))+suf;if(p<1)requestAnimationFrame(tick);}
+    requestAnimationFrame(tick);cio.unobserve(el);});},{threshold:.5});
+  counters.forEach(function(el){cio.observe(el);});
+
+  var cv=document.getElementById("constellation"),ctx=cv.getContext("2d"),pts=[],links2=[],W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.max(28,Math.min(58,Math.floor(W/13)));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,r:Math.random()*1.7+.9});}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<125){ctx.strokeStyle="rgba(139,92,246,"+(0.36*(1-d/125)).toFixed(3)+")";ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
+      ctx.fillStyle=Math.random()>.72?"rgba(34,211,238,.95)":"rgba(167,139,250,.9)";ctx.fill();}
+    requestAnimationFrame(draw);
+  }
+  size();draw();window.addEventListener("resize",size);
+
+  document.querySelectorAll(".track").forEach(function(card){
+    card.addEventListener("mousemove",function(ev){var r=card.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+      card.style.transform="translateY(-8px) perspective(900px) rotateX("+(y*-7).toFixed(2)+"deg) rotateY("+(x*7).toFixed(2)+"deg)";});
+    card.addEventListener("mouseleave",function(){card.style.transform="";});
+  });
+
+  var body=document.getElementById("termBody"),lines=[
+    {c:"›",t:"morning. where are we?"},
+    {p:"ORBIT",t:"→ prototype v3 shipped. 41 users, 9 paying, retention flat at 60%."},
+    {c:"›",t:"am I investor-ready?"},
+    {p:"ORBIT",t:"→ not yet. your CAC is 3× LTV and nobody owns retention."},
+    {p:"ORBIT",t:"→ fixed a 90-minute loop: cut paid ads, ship a referral tier, re-test."},
+    {v:"✓",t:"3 tasks queued · 1 pitch rewrite · 1 investor shortlist"}];
+  var li=0;
+  function typeNext(){
+    if(li>=lines.length)return;
+    var L=lines[li],d=document.createElement("div");
+    var pre=L.c?'<span class="c">'+L.c+"</span> ":L.p?'<span class="p">'+L.p+"</span> ":L.v?'<span class="v">'+L.v+"</span> ":"";
+    d.innerHTML=pre+'<span class="l"></span>';body.insertBefore(d,body.querySelector(".cursor"));
+    var span=d.querySelector(".l"),i=0;li++;
+    var iv=setInterval(function(){span.textContent=L.t.slice(0,++i);if(i>=L.t.length){clearInterval(iv);setTimeout(typeNext,420);}},16);
+  }
+  setTimeout(typeNext,900);
+})();
+</script>
+</body>
+</html>
